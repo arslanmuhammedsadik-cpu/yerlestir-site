@@ -1,0 +1,89 @@
+/* Yerleştir sitesi. Oyunun canlı görünümü: giriş sahnesi, köy haritası (Bölümler ekranı), mağaza moru. */
+:root { --navy:#2a2470; --ink:#2b2350; --soft:#6a6390; --cream:#fffdf2; --gold:#b98a3c; --mor1:#8a6cf0; --mor2:#5136c4; --cim:#62b536; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: 'Nunito', system-ui, sans-serif; font-weight: 600; color: var(--ink); line-height: 1.55;
+  background: #2f9bf5 url('gorsel/sahne.webp') center top / cover fixed; }
+body.ana { background: #3a2596; }
+a { color: var(--mor2); font-weight: 800; }
+h1, h2, h3, .brand, .store, .dugum, .asagi { font-family: 'Baloo 2', sans-serif; font-weight: 700; }
+
+/* Üst menü */
+header.top { position: sticky; top: 10px; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  max-width: 940px; width: calc(100% - 24px); margin: 10px auto 0; padding: 6px 18px 6px 8px;
+  background: linear-gradient(#fffdf2, #f6e3b4); border: 2.5px solid var(--gold); border-radius: 99px; box-shadow: 0 4px 0 #7a5a1c88, 0 10px 18px #0003; }
+body.ana header.top { position: fixed; left: 0; right: 0; }
+header.top a.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-size: 24px; color: var(--navy); line-height: 1; padding-top: 2px; }
+header.top img { width: 42px; height: 42px; border-radius: 12px; margin-top: -2px; }
+nav { display: flex; gap: 6px; font-size: 15px; }
+nav a { text-decoration: none; color: var(--navy); padding: 6px 10px; border-radius: 99px; }
+nav a:hover { background: #ffffffaa; }
+
+/* Giriş */
+.hero { position: relative; min-height: min(100svh, 860px); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  padding: 96px 20px 70px; background: #2f9bf5 url('gorsel/sahne.webp') center 30% / cover; }
+.hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 120px; background: linear-gradient(#62b53600, var(--cim)); pointer-events: none; }
+.hero > * { position: relative; z-index: 1; }
+.hero img.logo { width: min(84vw, 460px); height: auto; filter: drop-shadow(0 8px 10px #0005); }
+.hero h1 { font-size: clamp(28px, 6vw, 42px); margin: -4px 0 0; line-height: 1.1; -webkit-text-stroke: 7px var(--navy); paint-order: stroke fill; }
+.hero h1 b { color: #ffd84a; } .hero h1 i { color: #fff; font-style: normal; }
+.hero p { font-size: clamp(16px, 2.4vw, 19px); max-width: 520px; margin: 14px auto 0; padding: 10px 18px; border-radius: 18px; color: var(--ink);
+  background: #fffdf2ee; border: 2px solid var(--gold); box-shadow: 0 4px 0 #7a5a1c66; }
+.stores { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin: 20px 0 0; }
+.store { padding: 9px 22px 7px; border-radius: 14px; background: #1b1840; color: #fff; font-size: 18px; border: 2px solid #ffffff55; opacity: .8; }
+.hero p.note { margin-top: 10px; padding: 3px 14px 2px; font-size: 14px; border-radius: 99px; background: linear-gradient(var(--mor1), var(--mor2)); color: #fff; border-color: #ffe9a8; box-shadow: none; }
+.asagi { margin-top: 26px; padding: 10px 34px 6px; font-size: 26px; color: #fff; text-decoration: none; text-shadow: 0 2px 0 #1f6b12;
+  background: linear-gradient(#8fe34a, #3fae1f); border-radius: 22px; box-shadow: 0 0 0 3px #1f6b12, 0 8px 0 #1f6b12, 0 14px 18px #0005; }
+.asagi:active { transform: translateY(4px); box-shadow: 0 0 0 3px #1f6b12, 0 4px 0 #1f6b12; }
+
+/* Köy haritası: oyundaki Bölümler ekranı. Resim alt alta iki kez dizilir, duraklar yolun üstünde durur. */
+.koy-alan { background: radial-gradient(ellipse at 12% 18%, #86d95288 0, #0000 180px), radial-gradient(ellipse at 88% 42%, #86d95288 0, #0000 240px),
+  radial-gradient(ellipse at 9% 74%, #86d95288 0, #0000 220px), radial-gradient(ellipse at 92% 90%, #86d95288 0, #0000 160px), #62b536; }
+.koy { position: relative; width: min(100%, 520px); margin: 0 auto; aspect-ratio: 752 / 2688; background: url('gorsel/koy.webp') center top / 100% auto repeat-y; }
+.durak { position: absolute; left: var(--x); top: var(--y); width: 0; height: 0; }
+.dugum { position: absolute; left: -29px; top: -29px; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; padding-top: 3px;
+  font-size: 28px; color: #fff; text-shadow: 0 2px 0 var(--e); background: linear-gradient(var(--c), var(--d));
+  box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--e), 0 8px 0 var(--e), 0 13px 12px #0006; z-index: 2; }
+.dugum.kolay { --c:#8fe34a; --d:#3fae1f; --e:#1f6b12; } .dugum.orta { --c:#ffd84a; --d:#f2a100; --e:#a86400; } .dugum.zor { --c:#ff8a70; --d:#e2321f; --e:#8f1509; }
+.bilgi { position: absolute; top: 0; transform: translateY(-50%); width: min(54vw, 280px); display: flex; gap: 8px; align-items: center; padding: 9px 12px 9px 9px;
+  background: linear-gradient(#fffdf2, #fbefcf); border: 2.5px solid var(--gold); border-radius: 18px; box-shadow: 0 5px 0 #7a5a1c88, 0 12px 16px #0004; }
+.bilgi img { width: 46px; height: 46px; flex: none; object-fit: contain; filter: drop-shadow(0 2px 1px #0004); }
+.bilgi h3 { margin: 0; font-size: 18px; line-height: 1.1; color: var(--navy); }
+.bilgi p { margin: 2px 0 0; font-size: 13.5px; line-height: 1.3; }
+.durak.sol .bilgi { right: 44px; } .durak.sag .bilgi { left: 44px; }
+@media (max-width: 420px) { .bilgi img { width: 36px; height: 36px; } .bilgi h3 { font-size: 16px; } .bilgi p { font-size: 12.5px; } .bilgi { padding: 8px 10px 8px 7px; gap: 6px; } }
+/* Geniş ekranda bilgi kartları haritanın dışına, yanlardaki çimene çıkar */
+@media (min-width: 1100px) {
+  .koy { --w: 620px; width: var(--w); background: none; }
+  /* geniş ekranda haritanın yan kenarları çimene karışır */
+  .koy::before { content: ''; position: absolute; inset: 0; background: url('gorsel/koy.webp') center top / 100% auto repeat-y;
+    -webkit-mask-image: linear-gradient(90deg, #0000, #000 7%, #000 93%, #0000); mask-image: linear-gradient(90deg, #0000, #000 7%, #000 93%, #0000); }
+  .dugum { width: 68px; height: 68px; left: -34px; top: -34px; font-size: 32px; }
+  .bilgi { width: 320px; padding: 14px 18px 14px 14px; gap: 12px; } .bilgi img { width: 62px; height: 62px; } .bilgi h3 { font-size: 23px; } .bilgi p { font-size: 16px; }
+  /* kart, durağın bulunduğu yandaki çimene çıkar */
+  .durak.sol .bilgi { right: auto; left: calc((1 - var(--f)) * var(--w) + 30px); }
+  .durak.sag .bilgi { left: auto; right: calc(var(--f) * var(--w) + 30px); }
+}
+
+/* Mor bölüm: görüntüler ve bilgiler */
+.mor { padding: 34px 20px 44px; background: linear-gradient(#6a4be0, #3a2596); border-top: 5px solid #ffe9a8; }
+.mor h2 { text-align: center; color: #fff; font-size: clamp(26px, 5vw, 34px); margin: 0 0 16px; text-shadow: 0 3px 0 #2c1d86; }
+.shots { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin: 0 auto 40px; max-width: 980px; }
+.shots img { width: min(42vw, 210px); height: auto; border-radius: 20px; border: 3px solid #ffe9a8; box-shadow: 0 8px 0 #2c1d86, 0 16px 22px #0006; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; max-width: 980px; margin: 0 auto; }
+.card, article { background: linear-gradient(#fffdf2, #fbefcf); border: 2.5px solid var(--gold); border-radius: 20px; padding: 16px 18px; box-shadow: 0 5px 0 #7a5a1c88, 0 12px 16px #0003; }
+.card img { float: left; width: 52px; height: 52px; object-fit: contain; margin: 0 12px 4px 0; filter: drop-shadow(0 2px 1px #0004); }
+.card h3 { margin: 4px 0 2px; color: var(--navy); font-size: 21px; line-height: 1.15; }
+.card p { margin: 0; font-size: 15.5px; }
+
+/* Gizlilik ve destek sayfaları */
+body > main > article { max-width: 940px; width: calc(100% - 24px); margin: 22px auto 0; padding: 22px clamp(18px, 4vw, 38px); }
+article h1 { color: var(--navy); margin: 0 0 4px; font-size: clamp(28px, 5vw, 36px); line-height: 1.15; }
+article h2 { color: var(--mor2); font-size: 21px; margin: 22px 0 4px; }
+article p, article li { font-size: 16px; }
+.date { color: var(--soft); font-size: 14px; }
+
+footer { text-align: center; font-size: 14px; color: #fff; padding: 18px 20px 30px; text-shadow: 0 1px 2px #0008; }
+body.ana footer { background: #3a2596; }
+footer a { margin: 0 8px; color: #ffe9a8; }
+@media (max-width: 430px) { header.top { padding: 5px 10px 5px 6px; gap: 6px; } header.top a.brand { font-size: 20px; gap: 7px; } header.top img { width: 36px; height: 36px; } nav { gap: 0; font-size: 14px; } nav a { padding: 6px 7px; } }
